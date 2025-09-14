@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страховочная система С.А.М.Р. Impulse Orange - Спорт-Марафон</title>
+    
+    <!-- Подключение Bootstrap CSS локально -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Подключение Bootstrap Icons локально -->
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        .top-info-bar {
+            background-color: #f8f9fa;
+            font-size: 0.9rem;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .top-info-bar a {
+            color: #6c757d;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        
+        .top-info-bar a:hover {
+            color: #495057;
+        }
+        
+        .breadcrumb-container {
+            background-color: #f8f9fa;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .breadcrumb {
+            background-color: transparent;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb-item a {
+            color: #6c757d;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: #495057;
+        }
+        
+        .breadcrumb-item.active {
+            color: #6c757d;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions .btn {
+            margin-left: 15px;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            color: #6c757d;
+            padding: 5px 10px;
+        }
+        
+        .user-actions .btn:hover {
+            color: #0d6efd;
+        }
+        
+        .login-text {
+            margin-right: 10px;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 0.9rem;
+            padding: 0.5rem 0.7rem;
+            font-weight: 500;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .out-of-stock {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .store-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        .characteristics-table {
+            width: 100%;
+        }
+        
+        .characteristics-table td {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .characteristics-table td:first-child {
+            font-weight: 500;
+            width: 40%;
+        }
+        
+        .product-image {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 5px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .product-image:hover {
+            opacity: 0.8;
+        }
+        
+        .thumbnail-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+            display: block;
+        }
+        
+        .thumbnail-image.active, .thumbnail-image:hover {
+            border-color: #0d6efd;
+        }
+        
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            margin-right: 15px;
+        }
+        
+        .image-container {
+            display: flex;
+        }
+        
+        .main-navigation {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            position: relative;
+            z-index: 1001;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .brand-logo {
+            height: 30px;
+            margin-right: 10px;
+        }
+        
+        .camp-logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+        
+        .category-link {
+            color: #0d6efd;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        
+        .category-link:hover {
+            color: #0a58ca;
+        }
+        
+        .product-description {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .description-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .show-more {
+            color: #0d6efd;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .show-more:hover {
+            color: #0a58ca;
+            text-decoration: underline;
+        }
+        
+        .hidden-text {
+            display: none;
+            margin-top: 15px;
+        }
+        
+        .bi-chevron-down, .bi-chevron-up {
+            margin-left: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .characteristics-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .characteristics-table {
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .characteristics-table tr td:first-child {
+            width: 50%;
+            font-weight: 500;
+        }
+        
+        .characteristics-table tr td {
+            padding: 8px 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .availability-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .availability-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+        
+        .availability-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .store-image {
+            max-width: 40%;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-right: 20px;
+            float: left;
+        }
+        
+        .availability-content {
+            overflow: hidden;
+        }
+        
+        .delivery-section, .return-section, .brand-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .subsection-title {
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+        }
+        
+        .delivery-options {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .delivery-icon {
+            width: 30px;
+            margin-right: 15px;
+        }
+        
+        .delivery-companies {
+            display: flex;
+            align-items: center;
+        }
+        
+        .brand-link {
+            color: #0d6efd;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .brand-link:hover {
+            color: #0a58ca;
+            text-decoration: underline;
+        }
+        
+        .large-margin {
+            margin-top: 40px;
+        }
+        
+        /* Стили для выпадающего меню одежды */
+        .clothing-dropdown {
+            display: none;
+            position: fixed;
+            top: 162px; /* Высота навигационной панели */
+            left: 0;
+            width: 100%;
+            height: 50vh; /* Половина экрана */
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            z-index: 1000;
+            border-top: 1px solid #e9ecef;
+            overflow-y: auto;
+        }
+        
+        .clothing-nav-item {
+            position: static;
+        }
+        
+        .clothing-nav-item:hover .clothing-dropdown {
+            display: flex;
+        }
+        
+        .clothing-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .clothing-column {
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #f1f1f1;
+        }
+        
+        .clothing-column:last-child {
+            border-right: none;
+        }
+        
+        .clothing-header {
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .clothing-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .clothing-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .clothing-list li a {
+            color: #495057;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .clothing-list li a:hover {
+            color: #0d6efd;
+        }
+        /* Стили для выпадающего меню обуви */
+        .shoes-dropdown {
+            display: none;
+            position: fixed;
+            top: 162px;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            z-index: 1000;
+            border-top: 1px solid #e9ecef;
+            overflow-y: auto;
+        }
+
+        .shoes-nav-item {
+            position: static;
+        }
+
+        .shoes-nav-item:hover .shoes-dropdown {
+            display: flex;
+        }
+
+        .shoes-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shoes-column {
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #f1f1f1;
+        }
+
+        .shoes-column:last-child {
+            border-right: none;
+        }
+
+        .shoes-header {
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .shoes-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .shoes-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .shoes-list li a {
+            color: #495057;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .shoes-list li a:hover {
+            color: #0d6efd;
+        }
+
+        .shoes-nav-item > .nav-link {
+            position: relative;
+        }
+
+        .shoes-nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .shoes-nav-item:hover > .nav-link::after {
+            transform: scaleX(1);
+        }
+        /* Стили для выпадающего меню туризма */
+        .tourism-dropdown {
+            display: none;
+            position: fixed;
+            top: 162px;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            z-index: 1000;
+            border-top: 1px solid #e9ecef;
+            overflow-y: auto;
+        }
+
+        .tourism-nav-item {
+            position: static;
+        }
+
+        .tourism-nav-item:hover .tourism-dropdown {
+            display: flex;
+        }
+
+        .tourism-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tourism-column {
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #f1f1f1;
+        }
+
+        .tourism-column:last-child {
+            border-right: none;
+        }
+
+        .tourism-header {
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .tourism-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tourism-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .tourism-list li a {
+            color: #495057;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .tourism-list li a:hover {
+            color: #0d6efd;
+        }
+
+        .tourism-nav-item > .nav-link {
+            position: relative;
+        }
+
+        .tourism-nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .tourism-nav-item:hover > .nav-link::after {
+            transform: scaleX(1);
+        }
+        /* Стили для выпадающего меню альпинизма */
+        .alpinism-dropdown {
+            display: none;
+            position: fixed;
+            top: 162px;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            z-index: 1000;
+            border-top: 1px solid #e9ecef;
+            overflow-y: auto;
+        }
+
+        .alpinism-nav-item {
+            position: static;
+        }
+
+        .alpinism-nav-item:hover .alpinism-dropdown {
+            display: flex;
+        }
+
+        .alpinism-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+        }
+
+        .alpinism-column {
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #f1f1f1;
+        }
+
+        .alpinism-column:last-child {
+            border-right: none;
+        }
+
+        .alpinism-header {
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .alpinism-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .alpinism-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .alpinism-list li a {
+            color: #495057;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .alpinism-list li a:hover {
+            color: #0d6efd;
+        }
+
+        .alpinism-nav-item > .nav-link {
+            position: relative;
+        }
+
+        .alpinism-nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .alpinism-nav-item:hover > .nav-link::after {
+            transform: scaleX(1);
+        }
+
+        /* Стили для выпадающего меню бега */
+        .running-dropdown {
+            display: none;
+            position: fixed;
+            top: 162px;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            z-index: 1000;
+            border-top: 1px solid #e9ecef;
+            overflow-y: auto;
+        }
+
+        .running-nav-item {
+            position: static;
+        }
+
+        .running-nav-item:hover .running-dropdown {
+            display: flex;
+        }
+
+        .running-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+        }
+
+        .running-column {
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #f1f1f1;
+        }
+
+        .running-column:last-child {
+            border-right: none;
+        }
+
+        .running-header {
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .running-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .running-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .running-list li a {
+            color: #495057;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .running-list li a:hover {
+            color: #0d6efd;
+        }
+
+        .running-nav-item > .nav-link {
+            position: relative;
+        }
+
+        .running-nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .running-nav-item:hover > .nav-link::after {
+            transform: scaleX(1);
+        }
+
+        /* Стили для выпадающего меню горных лыж */
+        .skiing-dropdown {
+            display: none;
+            position: fixed;
+            top: 162px;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            z-index: 1000;
+            border-top: 1px solid #e9ecef;
+            overflow-y: auto;
+        }
+
+        .skiing-nav-item {
+            position: static;
+        }
+
+        .skiing-nav-item:hover .skiing-dropdown {
+            display: flex;
+        }
+
+        .skiing-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+        }
+
+        .skiing-column {
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #f1f1f1;
+        }
+
+        .skiing-column:last-child {
+            border-right: none;
+        }
+
+        .skiing-header {
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .skiing-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skiing-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .skiing-list li a {
+            color: #495057;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .skiing-list li a:hover {
+            color: #0d6efd;
+        }
+
+        .skiing-nav-item > .nav-link {
+            position: relative;
+        }
+
+        .skiing-nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .skiing-nav-item:hover > .nav-link::after {
+            transform: scaleX(1);
+        }
+
+        /* Стили для выпадающего меню сноуборда */
+        .snowboard-dropdown {
+            display: none;
+            position: fixed;
+            top: 162px;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            z-index: 1000;
+            border-top: 1px solid #e9ecef;
+            overflow-y: auto;
+        }
+
+        .snowboard-nav-item {
+            position: static;
+        }
+
+        .snowboard-nav-item:hover .snowboard-dropdown {
+            display: flex;
+        }
+
+        .snowboard-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+        }
+
+        .snowboard-column {
+            flex: 1;
+            padding: 0 15px;
+            border-right: 1px solid #f1f1f1;
+        }
+
+        .snowboard-column:last-child {
+            border-right: none;
+        }
+
+        .snowboard-header {
+            color: #0d6efd;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .snowboard-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .snowboard-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .snowboard-list li a {
+            color: #495057;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .snowboard-list li a:hover {
+            color: #0d6efd;
+        }
+
+        .snowboard-nav-item > .nav-link {
+            position: relative;
+        }
+
+        .snowboard-nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .snowboard-nav-item:hover > .nav-link::after {
+            transform: scaleX(1);
+        }
+        
+        /* Улучшенный внешний вид навигации */
+        .navbar-nav .nav-link:hover {
+            color: #0d6efd;
+        }
+        
+        .clothing-nav-item > .nav-link {
+            position: relative;
+        }
+        
+        .clothing-nav-item > .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0d6efd;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .clothing-nav-item:hover > .nav-link::after {
+            transform: scaleX(1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя информационной панели -->
+    <div class="top-info-bar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <!-- Убраны контакты и город по требованию -->
+                </div>
+                <div>
+                    <a href="#">Доставка и оплата</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Сервис</a>
+                    <a href="#">Блог</a>
+                    <a href="#">Клуб</a>
+                    <a href="#">Видео</a>
+                    <a href="#">Fest</a>
+                    <a href="#">Подкасты</a>
+                    <a href="#">О магазине</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основная шапка с логотипом -->
+    <header class="bg-white py-3 border-bottom">
+        <div class="container">
+            <div class="d-flex align-items-center">
+                <!-- Логотип с текстом -->
+                <a class="navbar-brand me-4" href="#">
+                    <img src="img/logo-short.svg" alt="Спорт-Марафон" class="brand-logo">
+                    <span class="brand-text">СПОРТ-МАРАФОН</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигационная панель с действиями пользователя -->
+    <nav class="main-navigation py-2">
+        <div class="container">
+            <div class="nav-container">
+                <!-- Навигационное меню -->
+                <div class="navbar-nav">
+                    <div class="d-flex">
+                        <a class="nav-link" href="#">НОВИНКИ</a>
+                        <a class="nav-link" href="#">SALE</a>
+                        <a class="nav-link" href="#">КАТАЛОГ</a>
+                        
+                        <!-- Пункт с выпадающим меню -->
+                        <div class="clothing-nav-item">
+                            <a class="nav-link" href="#">ОДЕЖДА</a>
+                            <div class="clothing-dropdown">
+                                <div class="clothing-columns">
+                                    <!-- Первый столбец -->
+                                    <div class="clothing-column">
+                                        <div class="clothing-header">МУЖСКАЯ ОДЕЖДА</div>
+                                        <ul class="clothing-list">
+                                            <li><a href="#">Мембранная одежда</a></li>
+                                            <li><a href="#">Утеплённая одежда</a></li>
+                                            <li><a href="#">Одежда для бега</a></li>
+                                            <li><a href="#">Флисовая одежда</a></li>
+                                            <li><a href="#">Термобелье</a></li>
+                                            <li><a href="#">Софтшелл одежда</a></li>
+                                            <li><a href="#">Летняя одежда</a></li>
+                                            <li><a href="#">Горнолыжная одежда</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Второй столбец -->
+                                    <div class="clothing-column">
+                                        <div class="clothing-header">ЖЕНСКАЯ ОДЕЖДА</div>
+                                        <ul class="clothing-list">
+                                            <li><a href="#">Мембранная одежда</a></li>
+                                            <li><a href="#">Утеплённая одежда</a></li>
+                                            <li><a href="#">Одежда для бега</a></li>
+                                            <li><a href="#">Флисовая одежда</a></li>
+                                            <li><a href="#">Термобелье</a></li>
+                                            <li><a href="#">Софтшелл одежда</a></li>
+                                            <li><a href="#">Летняя одежда</a></li>
+                                            <li><a href="#">Горнолыжная одежда</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Третий столбец -->
+                                    <div class="clothing-column">
+                                        <div class="clothing-header">ДЕТСКАЯ ОДЕЖДА</div>
+                                        <ul class="clothing-list">
+                                            <li><a href="#">Мембранная одежда</a></li>
+                                            <li><a href="#">Утеплённая одежда</a></li>
+                                            <li><a href="#">Флисовая одежда</a></li>
+                                            <li><a href="#">Термобелье</a></li>
+                                            <li><a href="#">Софтшелл одежда</a></li>
+                                            <li><a href="#">Летняя одежда</a></li>
+                                            <li><a href="#">Горнолыжная одежда</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Четвертый столбец -->
+                                    <div class="clothing-column">
+                                        <div class="clothing-header">АКСЕССУАРЫ</div>
+                                        <ul class="clothing-list">
+                                            <li><a href="#">Кепки и панамы</a></li>
+                                            <li><a href="#">Носки</a></li>
+                                            <li><a href="#">Бандель, шарфы, повязки</a></li>
+                                            <li><a href="#">Плащи, пончо, дождевики</a></li>
+                                            <li><a href="#">Балаклавы, маски</a></li>
+                                            <li><a href="#">Шапки</a></li>
+                                            <li><a href="#">Перчатки</a></li>
+                                            <li><a href="#">Варежки</a></li>
+                                            <li><a href="#">Ремни и подтяжки</a></li>
+                                            <li><a href="#">Гамаши</a></li>
+                                            <li><a href="#">Пропитка и стирки</a></li>
+                                        </ul>
+                                        <div class="clothing-header">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+                                    </div>
+                                    
+                                    <!-- Пятый столбец -->
+                                    <div class="clothing-column">
+                                        <ul class="clothing-list">
+                                            <li><a href="#">Мембранная одежда</a></li>
+                                            <li><a href="#">Утеплённая одежда</a></li>
+                                            <li><a href="#">Одежда для бега</a></li>
+                                            <li><a href="#">Флис</a></li>
+                                            <li><a href="#">Термобелье</a></li>
+                                            <li><a href="#">Софтшелл</a></li>
+                                            <li><a href="#">Летняя одежда</a></li>
+                                            <li><a href="#">Горнолыжная одежда</a></li>
+                                            <li><a href="#">Только скидки</a></li>
+                                        </ul>
+                                        <div class="clothing-header">ОДЕЖДА ДЛЯ АЛЬПИНИЗМА</div>
+                                        <div class="clothing-header">ОДЕЖДА ДЛЯ ЗИМНЕГО ПОХОДА</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Пункт с выпадающим меню для обуви -->
+                        <div class="shoes-nav-item">
+                            <a class="nav-link" href="#">ОБУВЬ</a>
+                            <div class="shoes-dropdown">
+                                <div class="shoes-columns">
+                                    <!-- Первый столбец -->
+                                    <div class="shoes-column">
+                                        <div class="shoes-header">МУЖСКАЯ ОБУВЬ</div>
+                                        <ul class="shoes-list">
+                                            <li><a href="#">Кроссовки</a></li>
+                                            <li><a href="#">Трекониговые ботинки</a></li>
+                                            <li><a href="#">Альпинистские ботинки</a></li>
+                                            <li><a href="#">Сандалии</a></li>
+                                            <li><a href="#">Ботинки для города</a></li>
+                                            <li><a href="#">Резиновые сапоги</a></li>
+                                            <li><a href="#">Пуховые тапки</a></li>
+                                            <li><a href="#">Зимняя обувь</a></li>
+                                            <li><a href="#">Вся мужская обувь</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Второй столбец -->
+                                    <div class="shoes-column">
+                                        <div class="shoes-header">ЖЕНСКАЯ ОБУВЬ</div>
+                                        <ul class="shoes-list">
+                                            <li><a href="#">Кроссовки</a></li>
+                                            <li><a href="#">Трекониговые ботинки</a></li>
+                                            <li><a href="#">Альпинистские ботинки</a></li>
+                                            <li><a href="#">Сандалии</a></li>
+                                            <li><a href="#">Ботинки для города</a></li>
+                                            <li><a href="#">Резиновые сапоги</a></li>
+                                            <li><a href="#">Пуховые тапки</a></li>
+                                            <li><a href="#">Зимняя обувь</a></li>
+                                            <li><a href="#">Вся женская обувь</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Третий столбец -->
+                                    <div class="shoes-column">
+                                        <div class="shoes-header">ДЕТСКАЯ ОБУВЬ</div>
+                                        <ul class="shoes-list">
+                                            <li><a href="#">Кроссовки</a></li>
+                                            <li><a href="#">Трекониговые ботинки</a></li>
+                                            <li><a href="#">Сандалии</a></li>
+                                            <li><a href="#">Резиновые сапоги</a></li>
+                                            <li><a href="#">Зимняя обувь</a></li>
+                                            <li><a href="#">Вся детская обувь</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Четвертый столбец -->
+                                    <div class="shoes-column">
+                                        <div class="shoes-header">АКСЕССУАРЫ ДЛЯ ОБУВИ</div>
+                                        <ul class="shoes-list">
+                                            <li><a href="#">Носки</a></li>
+                                            <li><a href="#">Пропитки и стирки</a></li>
+                                            <li><a href="#">Гамаши</a></li>
+                                            <li><a href="#">Шнурки</a></li>
+                                            <li><a href="#">Стельки</a></li>
+                                            <li><a href="#">Кошки и шипы для гололёда</a></li>
+                                            <li><a href="#">Сушилки для обуви</a></li>
+                                            <li><a href="#">Все аксессуары</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Пятый столбец -->
+                                    <div class="shoes-column">
+                                        <ul class="shoes-list">
+                                            <li><a href="#">Кроссовки</a></li>
+                                            <li><a href="#">Трекониговые ботинки</a></li>
+                                            <li><a href="#">Альпинистская обувь</a></li>
+                                            <li><a href="#">Сандалии</a></li>
+                                            <li><a href="#">Ботинки для города</a></li>
+                                            <li><a href="#">Резиновые сапоги</a></li>
+                                            <li><a href="#">Пуховые тапки</a></li>
+                                            <li><a href="#">Зимняя обувь</a></li>
+                                            <li><a href="#">Только скидки</a></li>
+                                        </ul>
+                                        <div class="shoes-header">МАСТЕРСКАЯ БЕГА</div>
+                                        <div class="shoes-header">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <!-- Пункт с выпадающим меню для туризма -->
+                            <div class="tourism-nav-item">
+                                <a class="nav-link" href="#">ТУРИЗМ</a>
+                                <div class="tourism-dropdown">
+                                    <div class="tourism-columns">
+                                        <!-- Первый столбец -->
+                                        <div class="tourism-column">
+                                            <div class="tourism-header">РЮКЗАКИ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Туристические</a></li>
+                                                <li><a href="#">Городские</a></li>
+                                                <li><a href="#">Альпинистские</a></li>
+                                                <li><a href="#">Велорюкзаки</a></li>
+                                                <li><a href="#">Детские</a></li>
+                                                <li><a href="#">Герморюкзаки</a></li>
+                                                <li><a href="#">Накидки</a></li>
+                                            </ul>
+                                            <div class="tourism-header">СУМКИ И ЧЕХЛЫ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Поясные сумки</a></li>
+                                                <li><a href="#">Баулы</a></li>
+                                                <li><a href="#">Гермоснаряжение</a></li>
+                                                <li><a href="#">Сумки для города</a></li>
+                                                <li><a href="#">Компрессионные мешки</a></li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <!-- Второй столбец -->
+                                        <div class="tourism-column">
+                                            <div class="tourism-header">ПАЛАТКИ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Туристические</a></li>
+                                                <li><a href="#">Экстремальные</a></li>
+                                                <li><a href="#">Кемпинговые</a></li>
+                                                <li><a href="#">Гамаки</a></li>
+                                                <li><a href="#">Бивуанные мешки</a></li>
+                                                <li><a href="#">Тенты и москитные пологи</a></li>
+                                                <li><a href="#">Аксессуары</a></li>
+                                            </ul>
+                                            <div class="tourism-header">СПАЛЬНЫЕ МЕШКИ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Туристические</a></li>
+                                                <li><a href="#">Экстремальные</a></li>
+                                                <li><a href="#">Кемпинговые</a></li>
+                                                <li><a href="#">Вкладыши</a></li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <!-- Третий столбец -->
+                                        <div class="tourism-column">
+                                            <div class="tourism-header">КОВРИКИ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Самонадувающиеся</a></li>
+                                                <li><a href="#">Надувные</a></li>
+                                                <li><a href="#">Пенки</a></li>
+                                                <li><a href="#">Сидушки</a></li>
+                                                <li><a href="#">Насосы и чехлы</a></li>
+                                            </ul>
+                                            <div class="tourism-header">ГОРЕЛКИ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Газовые</a></li>
+                                                <li><a href="#">Мультитопливные</a></li>
+                                                <li><a href="#">Газовые плиты</a></li>
+                                                <li><a href="#">Газовые баллоны</a></li>
+                                                <li><a href="#">Костровое оборудование</a></li>
+                                                <li><a href="#">Аксессуары</a></li>
+                                            </ul>
+                                            <div class="tourism-header">ПОСУДА</div>
+                                        </div>
+                                        
+                                        <!-- Четвертый столбец -->
+                                        <div class="tourism-column">
+                                            <div class="tourism-header">АКСЕССУАРЫ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Солнцезащитные очки</a></li>
+                                                <li><a href="#">Фонари</a></li>
+                                                <li><a href="#">Треконитовые палки</a></li>
+                                                <li><a href="#">Термосы</a></li>
+                                                <li><a href="#">Фляги и ёмкости</a></li>
+                                                <li><a href="#">Фильтры для воды</a></li>
+                                                <li><a href="#">Питьевые системы</a></li>
+                                                <li><a href="#">Ножи и мультитулы</a></li>
+                                                <li><a href="#">Пилы, топоры, лопаты</a></li>
+                                                <li><a href="#">Защита от насекомых и животных</a></li>
+                                                <li><a href="#">Пропитки и стирки</a></li>
+                                                <li><a href="#">Полотенца</a></li>
+                                                <li><a href="#">Косметика для путешествий</a></li>
+                                                <li><a href="#">Ремонт и запчасти</a></li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <!-- Пятый столбец -->
+                                        <div class="tourism-column">
+                                            <div class="tourism-header">ЭЛЕКТРОНИКА И НАВИГАЦИЯ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Часы</a></li>
+                                                <li><a href="#">Источники питания</a></li>
+                                                <li><a href="#">GPS-навигаторы</a></li>
+                                                <li><a href="#">Рации</a></li>
+                                                <li><a href="#">Компасы</a></li>
+                                                <li><a href="#">Бинокли</a></li>
+                                            </ul>
+                                            <div class="tourism-header">ВОДНЫЙ ТУРИЗМ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Пакрафты</a></li>
+                                                <li><a href="#">Аксессуары для водного туризма</a></li>
+                                            </ul>
+                                            <div class="tourism-header">КЕМПИНГ</div>
+                                            <div class="tourism-header">ВЕЛОТУРИЗМ</div>
+                                            <div class="tourism-header">ЗИМНИЙ ТУРИЗМ</div>
+                                            <ul class="tourism-list">
+                                                <li><a href="#">Туристические лыжи</a></li>
+                                                <li><a href="#">Ботинки для туристических лыж</a></li>
+                                                <li><a href="#">Крепления для туристических лыж</a></li>
+                                                <li><a href="#">Палки для туристических лыж</a></li>
+                                                <li><a href="#">Аксессуары для туристических лыж</a></li>
+                                                <li><a href="#">Снегоступы</a></li>
+                                            </ul>
+                                            <div class="tourism-header">ТУРИСТИЧЕСКОЕ ПИТАНИЕ</div>
+                                            <div class="tourism-header">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Пункт с выпадающим меню для альпинизма -->
+                            <div class="alpinism-nav-item">
+                                <a class="nav-link" href="#">АЛЬПИНИЗМ</a>
+                                <div class="alpinism-dropdown">
+                                    <div class="alpinism-columns">
+                                        <!-- Первый столбец -->
+                                        <div class="alpinism-column">
+                                            <div class="alpinism-header">СТРАХОВОЧНОЕ СНАРЯЖЕНИЕ</div>
+                                            <ul class="alpinism-list">
+                                                <li><a href="#">Верёвки, стропы, репшнуры</a></li>
+                                                <li><a href="#">Страховочные системы</a></li>
+                                                <li><a href="#">Каски</a></li>
+                                                <li><a href="#">Самостраховки и средства позиционирования</a></li>
+                                                <li><a href="#">Петли</a></li>
+                                                <li><a href="#">Карабины</a></li>
+                                                <li><a href="#">Оттяжки с карабинами</a></li>
+                                                <li><a href="#">Страховочные и спусковые устройства</a></li>
+                                                <li><a href="#">Зажимы</a></li>
+                                                <li><a href="#">Блоки, ролики</a></li>
+                                                <li><a href="#">Всё страховочное снаряжение</a></li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <!-- Второй столбец -->
+                                        <div class="alpinism-column">
+                                            <div class="alpinism-header">СКАЛЬНОЕ СНАРЯЖЕНИЕ</div>
+                                            <ul class="alpinism-list">
+                                                <li><a href="#">Скальные туфли</a></li>
+                                                <li><a href="#">Закладные элементы</a></li>
+                                                <li><a href="#">Скальные крючки, молотки</a></li>
+                                                <li><a href="#">Снаряжение для ИТО</a></li>
+                                                <li><a href="#">Шламбурное оборудование</a></li>
+                                                <li><a href="#">Магнезия</a></li>
+                                                <li><a href="#">Мешки для магнезии</a></li>
+                                                <li><a href="#">Перчатки для верёвки</a></li>
+                                                <li><a href="#">Сумки и рюкзаки для верёвки</a></li>
+                                                <li><a href="#">Аксессуары</a></li>
+                                                <li><a href="#">Всё скальное снаряжение</a></li>
+                                            </ul>
+                                            <div class="alpinism-header">КНИГИ</div>
+                                        </div>
+                                        
+                                        <!-- Третий столбец -->
+                                        <div class="alpinism-column">
+                                            <div class="alpinism-header">ЛЕДОВО-СНЕЖНОЕ СНАРЯЖЕНИЕ</div>
+                                            <ul class="alpinism-list">
+                                                <li><a href="#">Кошки и аксессуары</a></li>
+                                                <li><a href="#">Ледорубь, ледовые инструменты</a></li>
+                                                <li><a href="#">Ледобурь</a></li>
+                                                <li><a href="#">Кошкоботы</a></li>
+                                            </ul>
+                                            <div class="alpinism-header">ТРЕНИРОВОЧНОЕ ОБОРУДОВАНИЕ</div>
+                                            <ul class="alpinism-list">
+                                                <li><a href="#">Зацепы и филтерборды</a></li>
+                                                <li><a href="#">Спокойный</a></li>
+                                                <li><a href="#">Эспандеры и петли</a></li>
+                                                <li><a href="#">Массажные мячи и роллы</a></li>
+                                                <li><a href="#">Всё тренировочное оборудование</a></li>
+                                            </ul>
+                                            <div class="alpinism-header">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+                                        </div>
+                                        
+                                        <!-- Четвертый столбец -->
+                                        <div class="alpinism-column">
+                                            <div class="alpinism-header">ПРОМЫШЛЕННЫЙ АЛЬПИНИЗМ</div>
+                                            <ul class="alpinism-list">
+                                                <li><a href="#">Коннекторы и карабины</a></li>
+                                                <li><a href="#">Страховочные привязи</a></li>
+                                                <li><a href="#">Амортизаторы и самостраховки</a></li>
+                                                <li><a href="#">Блоки и ролики</a></li>
+                                                <li><a href="#">Каски для промальпа</a></li>
+                                                <li><a href="#">Вертлюги, коннекторные площадки</a></li>
+                                                <li><a href="#">Страховочные устройства и зажимы</a></li>
+                                                <li><a href="#">Спусковые устройства</a></li>
+                                                <li><a href="#">Всё снаряжение для промальпа</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <!-- Пункт с выпадающим меню для бега -->
+                        <div class="running-nav-item">
+                                <a class="nav-link" href="#">БЕГ</a>
+                                <div class="running-dropdown">
+                                    <div class="running-columns">
+                                        <!-- Первый столбец -->
+                                        <div class="running-column">
+                                            <div class="running-header">ДЛЯ МУЖЧИН</div>
+                                            <ul class="running-list">
+                                                <li><a href="#">Беговые кроссовки</a></li>
+                                                <li><a href="#">Беговая одежда</a></li>
+                                                <li><a href="#">Компрессионные гетры и рукава</a></li>
+                                                <li><a href="#">Носки для бега</a></li>
+                                                <li><a href="#">Банданы</a></li>
+                                                <li><a href="#">Кепки и козырьки</a></li>
+                                                <li><a href="#">Перчатки</a></li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <!-- Второй столбец -->
+                                        <div class="running-column">
+                                            <div class="running-header">ДЛЯ ЖЕНЩИН</div>
+                                            <ul class="running-list">
+                                                <li><a href="#">Беговые кроссовки</a></li>
+                                                <li><a href="#">Беговая одежда</a></li>
+                                                <li><a href="#">Компрессионные гетры и рукава</a></li>
+                                                <li><a href="#">Носки для бега</a></li>
+                                                <li><a href="#">Банданы</a></li>
+                                                <li><a href="#">Кепки и козырьки</a></li>
+                                                <li><a href="#">Перчатки</a></li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <!-- Третий столбец -->
+                                        <div class="running-column">
+                                            <div class="running-header">АКСЕССУАРЫ</div>
+                                            <ul class="running-list">
+                                                <li><a href="#">Спортивное питание</a></li>
+                                                <li><a href="#">Солнцезащитные очки</a></li>
+                                                <li><a href="#">Часы для бега</a></li>
+                                                <li><a href="#">Поясные и наручные сумки</a></li>
+                                                <li><a href="#">Рюкзаки для бега и мультиспорта</a></li>
+                                                <li><a href="#">Питьевые системы</a></li>
+                                                <li><a href="#">Фляги и питьевые бутылки</a></li>
+                                                <li><a href="#">Надобные фонари</a></li>
+                                                <li><a href="#">Телескопические палки</a></li>
+                                                <li><a href="#">Бандажи и тейлы</a></li>
+                                                <li><a href="#">Массажные мячи и роллы</a></li>
+                                                <li><a href="#">Эспандеры и петли</a></li>
+                                                <li><a href="#">Стельки</a></li>
+                                                <li><a href="#">Все аксессуары</a></li>
+                                                <li><a href="#">КНИГИ</a></li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <!-- Четвертый столбец -->
+                                        <div class="running-column">
+                                            <div class="running-header">МАСТЕРСКАЯ БЕГА</div>
+                                            <div class="running-header">СНАРЯЖЕНИЕ ДЛЯ ГОНОК С ПРЕПЯТСТВИЯМИ</div>
+                                            <div class="running-header">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+                                            <div class="running-header">БРЕНДЫ</div>
+                                            <ul class="running-list">
+                                                <li><a href="#">Asics</a></li>
+                                                <li><a href="#">Mizuno</a></li>
+                                                <li><a href="#">Salomon</a></li>
+                                                <li><a href="#">La Sportiva</a></li>
+                                                <li><a href="#">On</a></li>
+                                                <li><a href="#">Hoka</a></li>
+                                                <li><a href="#">Oakley</a></li>
+                                                <li><a href="#">CEP</a></li>
+                                                <li><a href="#">Compressport</a></li>
+                                                <li><a href="#">Scott</a></li>
+                                                <li><a href="#">Suunto</a></li>
+                                                <li><a href="#">Ferrino</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>           
+                        <!-- Пункт с выпадающим меню для горных лыж -->
+                        <div class="skiing-nav-item">
+                            <a class="nav-link" href="#">ГОРНЫЕ ЛЫЖИ</a>
+                            <div class="skiing-dropdown">
+                                <div class="skiing-columns">
+                                    <!-- Первый столбец -->
+                                    <div class="skiing-column">
+                                        <div class="skiing-header">МУЖСКИЕ ЛЫЖИ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Универсальные</a></li>
+                                            <li><a href="#">Трассовые</a></li>
+                                            <li><a href="#">Спортивные</a></li>
+                                            <li><a href="#">Для фрирайда</a></li>
+                                            <li><a href="#">Для скитура</a></li>
+                                            <li><a href="#">Для парка</a></li>
+                                        </ul>
+                                        <div class="skiing-header">МУЖСКИЕ БОТИНКИ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Универсальные</a></li>
+                                            <li><a href="#">Спортивные</a></li>
+                                            <li><a href="#">Для фрирайда и парка</a></li>
+                                            <li><a href="#">Для скитура</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Второй столбец -->
+                                    <div class="skiing-column">
+                                        <div class="skiing-header">ЖЕНСКИЕ ЛЫЖИ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Универсальные</a></li>
+                                            <li><a href="#">Трассовые</a></li>
+                                            <li><a href="#">Спортивные</a></li>
+                                            <li><a href="#">Для фрирайда</a></li>
+                                            <li><a href="#">Для скитура</a></li>
+                                            <li><a href="#">Для парка</a></li>
+                                        </ul>
+                                        <div class="skiing-header">ЖЕНСКИЕ БОТИНКИ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Универсальные</a></li>
+                                            <li><a href="#">Спортивные</a></li>
+                                            <li><a href="#">Для фрирайда и парка</a></li>
+                                            <li><a href="#">Для скитура</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Третий столбец -->
+                                    <div class="skiing-column">
+                                        <div class="skiing-header">ДЕТСКИЕ ЛЫЖИ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Универсальные</a></li>
+                                            <li><a href="#">Юниорские спортивные</a></li>
+                                        </ul>
+                                        <div class="skiing-header">ДЕТСКИЕ БОТИНКИ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Универсальные</a></li>
+                                            <li><a href="#">Спортивные</a></li>
+                                        </ul>
+                                        <div class="skiing-header">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+                                    </div>
+                                    
+                                    <!-- Четвертый столбец -->
+                                    <div class="skiing-column">
+                                        <div class="skiing-header">БАГАЖ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Чехлы и сумки</a></li>
+                                            <li><a href="#">Сумки на колёсах</a></li>
+                                        </ul>
+                                        <div class="skiing-header">АКСЕССУАРЫ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Палки</a></li>
+                                            <li><a href="#">Маски</a></li>
+                                            <li><a href="#">Шлемы</a></li>
+                                            <li><a href="#">Гориолыжные носки</a></li>
+                                            <li><a href="#">Рюкзаки для катания</a></li>
+                                            <li><a href="#">Лавинное снаряжение</a></li>
+                                            <li><a href="#">Инструменты для ухода за лыжами</a></li>
+                                            <li><a href="#">Наджим</a></li>
+                                            <li><a href="#">Мази для лыж</a></li>
+                                            <li><a href="#">Камусы</a></li>
+                                            <li><a href="#">Рации</a></li>
+                                        </ul>
+                                        <div class="skiing-header">АКСЕССУАРЫ ДЛЯ БОТИНОК</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Custom boots</a></li>
+                                            <li><a href="#">Стельки</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Пятый столбец -->
+                                    <div class="skiing-column">
+                                        <div class="skiing-header">SKI-СЕРВИС</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">БУТФИТИНГ</a></li>
+                                            <li><a href="#">ВСЁ ДЛЯ ФРИРАЙДА</a></li>
+                                            <li><a href="#">ВСЁ ДЛЯ СКИТУРА</a></li>
+                                        </ul>
+                                        <div class="skiing-header">БРЕНДЫ</div>
+                                        <ul class="skiing-list">
+                                            <li><a href="#">Head</a></li>
+                                            <li><a href="#">Salomon</a></li>
+                                            <li><a href="#">Fischer</a></li>
+                                            <li><a href="#">Kask</a></li>
+                                            <li><a href="#">Oakley</a></li>
+                                            <li><a href="#">Rossignol</a></li>
+                                            <li><a href="#">Kastle</a></li>
+                                            <li><a href="#">Elan</a></li>
+                                            <li><a href="#">Roxa</a></li>
+                                            <li><a href="#">Techica</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Пункт с выпадающим меню для сноуборда -->
+                        <div class="snowboard-nav-item">
+                            <a class="nav-link" href="#">СНОУБОРД</a>
+                            <div class="snowboard-dropdown">
+                                <div class="snowboard-columns">
+                                    <!-- Первый столбец -->
+                                    <div class="snowboard-column">
+                                        <div class="snowboard-header">СНОУБОРДЫ</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Мужские</a></li>
+                                            <li><a href="#">Женские</a></li>
+                                            <li><a href="#">Детские</a></li>
+                                        </ul>
+                                        <div class="snowboard-header">КРЕПЛЕНИЯ</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Мужские</a></li>
+                                            <li><a href="#">Женские</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Второй столбец -->
+                                    <div class="snowboard-column">
+                                        <div class="snowboard-header">БОТИНКИ</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Мужские</a></li>
+                                            <li><a href="#">Женские</a></li>
+                                            <li><a href="#">Детские</a></li>
+                                        </ul>
+                                        <div class="snowboard-header">БАГАЖ</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Чехлы для сноубордов</a></li>
+                                            <li><a href="#">Сумки на колесах</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Третий столбец -->
+                                    <div class="snowboard-column">
+                                        <div class="snowboard-header">СПЛИТБОРДИНГ</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Сплитборды</a></li>
+                                            <li><a href="#">Аксессуары</a></li>
+                                        </ul>
+                                        <div class="snowboard-header">ЛАВИННОЕ СНАРЯЖЕНИЕ</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Лавинные рюкзаки</a></li>
+                                            <li><a href="#">Лавинные датчики</a></li>
+                                            <li><a href="#">Лавинные щупы</a></li>
+                                            <li><a href="#">Лавинные лопаты</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Четвертый столбец -->
+                                    <div class="snowboard-column">
+                                        <div class="snowboard-header">АКСЕССУАРЫ</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Маски</a></li>
+                                            <li><a href="#">Шлемы</a></li>
+                                            <li><a href="#">Защита тела</a></li>
+                                            <li><a href="#">Рюкзаки</a></li>
+                                            <li><a href="#">Чехлы для досок</a></li>
+                                            <li><a href="#">Аксессуары для сноуборда</a></li>
+                                            <li><a href="#">Перчатки</a></li>
+                                            <li><a href="#">Инструменты для обслуживания</a></li>
+                                            <li><a href="#">Варенки</a></li>
+                                            <li><a href="#">Шапки</a></li>
+                                            <li><a href="#">Банданы</a></li>
+                                            <li><a href="#">Мази для сноубордов</a></li>
+                                            <li><a href="#">Степьки с подогревом</a></li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <!-- Пятый столбец -->
+                                    <div class="snowboard-column">
+                                        <div class="snowboard-header">ОДЕЖДА</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">Мужская</a></li>
+                                            <li><a href="#">Женская</a></li>
+                                            <li><a href="#">Детская</a></li>
+                                            <li><a href="#">Термобельё</a></li>
+                                            <li><a href="#">Флис</a></li>
+                                            <li><a href="#">Носки</a></li>
+                                        </ul>
+                                        <div class="snowboard-header">SKI-CEPBIC</div>
+                                        <ul class="snowboard-list">
+                                            <li><a href="#">БУТФИТИНГ</a></li>
+                                            <li><a href="#">ВСЁ ДЛЯ ФРИРАЙДА</a></li>
+                                        </ul>
+                                        <div class="snowboard-header">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="nav-link" href="#">БРЕНДЫ</a>
+                    </div>
+                </div>
+                
+                <!-- Действия пользователя -->
+                <div class="nav-actions">
+                    <span class="login-text">Вход</span>
+                    <button class="btn">
+                        <i class="bi bi-cart3"></i>
+                    </button>
+                    <button class="btn">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                    <button class="btn">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumb-container">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Главная</a></li>
+                    <li class="breadcrumb-item"><a href="#">Каталог</a></li>
+                    <li class="breadcrumb-item"><a href="#">Альпинистское снаряжение</a></li>
+                    <li class="breadcrumb-item"><a href="#">Страховочное снаряжение</a></li>
+                    <li class="breadcrumb-item"><a href="#">Страховочные системы</a></li>
+                    <li class="breadcrumb-item active">Страховочная система С.А.М.Р. Impulse Orange</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="container my-4">
+        <div class="row">
+            <!-- Левая колонка с изображениями -->
+            <div class="col-md-6">
+                <div class="image-container">
+                    <!-- Галерея миниатюр слева -->
+                    <div class="image-gallery">
+                        <img src="img/product1.jpg" class="thumbnail-image active" alt="Вид 1" onclick="changeImage(this, 'img/product1.jpg')">
+                        <img src="img/product2.jpg" class="thumbnail-image" alt="Вид 2" onclick="changeImage(this, 'img/product2.jpg')">
+                        <img src="img/product3.jpg" class="thumbnail-image" alt="Вид 3" onclick="changeImage(this, 'img/product3.jpg')">
+                        <img src="img/product4.jpg" class="thumbnail-image" alt="Вид 4" onclick="changeImage(this, 'img/product4.jpg')">
+                    </div>
+                    
+                    <!-- Основное большое изображение -->
+                    <div class="flex-grow-1">
+                        <img id="main-image" src="img/product1.jpg" class="img-fluid product-image" alt="Страховочная система С.А.М.Р. Impulse Orange">
+                    </div>
+                </div>
+                
+                <!-- Описание товара под изображениями -->
+                <div class="product-description">
+                    <div class="description-title">О товаре</div>
+                    <p>Модель Impulse — лучшая страховочная системы CAMP для скалолазания.</p>
+                    <p>Отличительной особенностью стала совершенно новая конструкция пояса, сочетающая в себе перфорированный материал EVA и 3D подкладку. Как результат - система с отличным уровнем комфорта и вентиляции.</p>
+                    
+                    <span class="show-more" onclick="toggleDescription()">
+                        показать еще <i class="bi bi-chevron-down" id="description-chevron"></i>
+                    </span>
+                    
+                    <div class="hidden-text" id="full-description">
+                        <p>Ножные обхваты так же не оказались без внимания инженеров. Простая, но очень эффективная конструкция в виде треугольного каркаса обеспечат должный уровень комфорта при срывах и зависаниях. Стальная регулируемая пряжка обратного хода поможет точно отрегулировать пояс.</p>
+                        
+                        <p>Четыре развесочных петли имеют жёсткий каркас для удобного расположения снаряжения. Сзади расположена пятая петля, куда удобно подстегнуть запасное снаряжение, вторую веревку или мешок с магнезией.</p>
+                        
+                        <p>• инновационная технология пояса для большего комфорта;<br>
+                        • перфорированная EVA подкладка обеспечивает превосходную вентиляцию;<br>
+                        • стальная пряжка doubleback на поясе;<br>
+                        • нерегулируемые ножные обхваты;<br>
+                        • конструкция ножных обхватов DeltaFrame повышает комфорт при зависаниях;<br>
+                        • 4 жёсткие петли для снаряжения;<br>
+                        • силовая петля сзади для вспомогательного снаряжения;<br>
+                        • вес 355 г для размера М;<br>
+                        • обхват пояса, см: XS 62-72, S 69-79, M 76-86, L 83-93;<br>
+                        • обхват ножных ремней, см: XS 48-52, S 52-56, M 56-60, L 60-64.</p>
+                        
+                        <span class="show-more" onclick="toggleDescription()">
+                            скрыть <i class="bi bi-chevron-up"></i>
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Характеристики товара -->
+                <div class="characteristics-section">
+                    <div class="description-title">Характеристики</div>
+                    
+                    <table class="characteristics-table">
+                        <tr>
+                            <td>Артикул</td>
+                            <td>2936</td>
+                        </tr>
+                        <tr>
+                            <td>Вез (кг)</td>
+                            <td>0,355</td>
+                        </tr>
+                        <tr>
+                            <td>Количество пряжек</td>
+                            <td>1</td>
+                        </tr>
+                    </table>
+                    
+                    <span class="show-more" onclick="toggleCharacteristics()">
+                        все характеристики <i class="bi bi-chevron-down" id="characteristics-chevron"></i>
+                    </span>
+                    
+                    <div class="hidden-text" id="full-characteristics">
+                        <table class="characteristics-table">
+                            <tr>
+                                <td>Слоты под кэритулы</td>
+                                <td>Нет</td>
+                            </tr>
+                            <tr>
+                                <td>Тип страховочной системы</td>
+                                <td>Нижняя</td>
+                            </tr>
+                            <tr>
+                                <td>Сезон</td>
+                                <td>23</td>
+                            </tr>
+                            <tr>
+                                <td>Пол</td>
+                                <td>Унисекс</td>
+                            </tr>
+                        </table>
+                        
+                        <span class="show-more" onclick="toggleCharacteristics()">
+                            скрыть <i class="bi bi-chevron-up"></i>
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Новая секция с информацией о наличии в магазине -->
+                <div class="availability-section mt-4">
+                    <img src="img/store-image.jpg" alt="Магазин Спорт-Марафон в Москве" class="store-image">
+                    <div class="availability-content">
+                        <div class="availability-title">Все товары есть в наличии в магазине в Москве</div>
+                        <div class="availability-text">
+                            Мы работаем ежедневно с 10 до 24. Для вас более 400 мировых брендов, профессиональные консультанты, просторные примерочные и даже кафе. Наш интернет-магазин доставляет заказы в любую точку России и в другие страны.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Секция "Способы доставки" -->
+                <div class="delivery-section">
+                    <div class="section-title">Способы доставки</div>
+                    
+                    <div class="subsection-title">Доставка транспортной компанией</div>
+                    <div class="delivery-options">
+                        <img src="img/yandex-icon.svg" alt="Яндекс Доставка" class="delivery-icon">
+                        <div class="delivery-companies">СДЭК · Почта России · Яндекс Доставка</div>
+                    </div>
+                    
+                    <div class="subsection-title">Доставка курьером по Москве</div>
+                    <p>Мы доставляем заказы в течение 1-2 дней, с 10 до 22, интервал согласовывается с менеджером интернет-магазина при подтверждении заказа.</p>
+                </div>
+                
+                <!-- Секция "Возврат" -->
+                <div class="return-section">
+                    <div class="subsection-title">Возврат</div>
+                    <p>В течение 14 дней можно вернуть товар, если он не подошел.</p>
+                </div>
+                
+                <!-- Секция "О бренде" -->
+                <div class="brand-section large-margin">
+                    <div class="section-title">О бренде</div>
+                    <p><span class="brand-link" onclick="showBrandInfo()">C.A.M.P.</span></p>
+                    <p>Компания C.A.M.P. основана в 1889 году в маленьком городке Премана на севере Италии. Является одной из старейших компаний по производству снаряжения для самых разных видов активностей, связанных с деятельностью на высоте: альпинизм, туризм, скалолазание, промышленный альпинизм, трейл-раннинг и мультиспорт. Продукция CAMP, CAMP Safety и CASSIN производится на 9-ти фабриках в Европе, Азии и Африке. 80% производится на экспорт. 20% всех сотрудников работают в отделе исследования и разработок, чем обеспечивается большое количество собственных патентов и изобретений. Основная специализация – создание самых функциональных, легких и технологичных образцов снаряжения.</p>
+                </div>
+            </div>
+            
+            <!-- Правая колонка с информацией о товаре -->
+            <div class="col-md-6">
+                <img src="img/camp-logo.png" alt="C.A.M.P." class="camp-logo">
+                <h1 class="product-title">СТРАХОВОЧНАЯ СИСТЕМА C.A.M.P. IMPULSE ORANGE</h1>
+                <div class="mb-4">
+                    <span class="text-muted">Артикул: 2936</span>
+                </div>
+                <h4><strong>К сожалению, данный товар закончился. Давайте подберём альтернативный вариант в этой же <span class="category-link" onclick="showCategory()">категории товаров</span>.</strong></h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение Bootstrap JS локально -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function showCategory() {
+            window.location.href = '#категория-товаров';
+            alert('Переход в категорию "Страховочные системы"');
+        }
+        
+        function showBrandInfo() {
+            alert('Переход на страницу бренда C.A.M.P.');
+        }
+        
+        function changeImage(thumb, mainSrc) {
+            document.getElementById('main-image').src = mainSrc;
+            
+            document.querySelectorAll('.thumbnail-image').forEach(img => {
+                img.classList.remove('active');
+            });
+            
+            thumb.classList.add('active');
+        }
+        
+        function toggleDescription() {
+            const fullDescription = document.getElementById('full-description');
+            const chevron = document.getElementById('description-chevron');
+            
+            if (fullDescription.style.display === 'none' || fullDescription.style.display === '') {
+                fullDescription.style.display = 'block';
+                chevron.classList.remove('bi-chevron-down');
+                chevron.classList.add('bi-chevron-up');
+            } else {
+                fullDescription.style.display = 'none';
+                chevron.classList.remove('bi-chevron-up');
+                chevron.classList.add('bi-chevron-down');
+            }
+        }
+        
+        function toggleCharacteristics() {
+            const fullCharacteristics = document.getElementById('full-characteristics');
+            const chevron = document.getElementById('characteristics-chevron');
+            
+            if (fullCharacteristics.style.display === 'none' || fullCharacteristics.style.display === '') {
+                fullCharacteristics.style.display = 'block';
+                chevron.classList.remove('bi-chevron-down');
+                chevron.classList.add('bi-chevron-up');
+            } else {
+                fullCharacteristics.style.display = 'none';
+                chevron.classList.remove('bi-chevron-up');
+                chevron.classList.add('bi-chevron-down');
+            }
+        }
+    </script>
+</body>
+</html>
